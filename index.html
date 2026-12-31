@@ -210,7 +210,7 @@ document.getElementById('showMore').addEventListener('click',()=>{const from=lim
 document.querySelectorAll('.brand').forEach(a=>{const names=a.dataset.brands.split('|'),n=live.filter(p=>names.includes(p.brand)).length;a.querySelector('em').textContent=`와인 ${n}종 보기 →`.replace('와인',a.dataset.label==='Old Sailor Coffee'?'제품':'와인');a.addEventListener('click',()=>{resetFinder();brandSet=names;brandLabel=a.dataset.label;render()})})}
 render();const hamb=document.querySelector('.hamb'),links=document.querySelector('.links');hamb.addEventListener('click',()=>{let open=links.classList.toggle('open');hamb.setAttribute('aria-expanded',String(open));hamb.textContent=open?'×':'☰'});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');hamb.setAttribute('aria-expanded','false');hamb.textContent='☰'}));document.getElementById('year').textContent=new Date().getFullYear();const CONTACT_EMAIL='whatup0801@naver.com';
 // 자동 접수: web3forms.com에서 받은 Access Key(공개되어도 되는 값)를 아래 따옴표 안에 넣으면 메일 창 없이 바로 접수됩니다.
-const WEB3FORMS_KEY='';
+const WEB3FORMS_KEY='e1a6a4cd-affc-4c58-9f87-daf25f722c64';
 {const form=document.getElementById('inquiryForm'),button=form.querySelector('button[type="submit"]'),status=document.getElementById('formStatus'),help=document.getElementById('mailHelp'),box=document.getElementById('mailText'),mailLink=document.getElementById('openMail');
 const LABEL=WEB3FORMS_KEY?'문의 보내기 →':'메일로 문의 보내기 →';button.textContent=LABEL;
 const copy=async()=>{try{await navigator.clipboard.writeText(box.value);return true}catch(e){box.focus();box.select();try{return document.execCommand('copy')}catch(_){return false}}};
